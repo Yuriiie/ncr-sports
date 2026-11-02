@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NCR Sports</title>
+  <meta name="description" content="NCR Sports — equipe competitiva de esports de Free Fire.">
+  <meta name="theme-color" content="#0C0F12">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&family=Montserrat:wght@900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <div class="curtain" id="curtain" aria-hidden="true"></div>
+
+  <!-- ============ CABEÇALHO ============ -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a class="brand" href="#home" aria-label="NCR Sports, ir para a Home">
+        <img class="brand__logo" src="NCR-SPORTS.png" alt="NCR Sports">
+      </a>
+
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#estatuto" data-nav="estatuto">Estatuto</a>
+        <a href="#historia" data-nav="historia">História</a>
+        <a href="#vestiario" data-nav="vestiario">Vestiário</a>
+        <a class="nav__join" href="#redes" data-nav="redes">Nossas Redes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+
+    <!-- ============ HOME (LANDING) ============ -->
+    <section class="page" id="pg-home" data-page="home">
+      <div class="hero" id="hero">
+        <div class="hero__slash" aria-hidden="true"></div>
+        <div class="hero__glow" aria-hidden="true"></div>
+        <div class="container hero__grid">
+          <div class="hero__copy">
+            <span class="chip reveal">Temporada competitiva 2026</span>
+            <h1 class="hero__title">
+              <span class="reveal">NCR</span>
+              <span class="outline reveal">SPORTS</span>
+            </h1>
+            <p class="lead reveal">Estratégia, precisão e trabalho em equipe. Bem-vindo à NCR Sports, nossa arena no Free Fire.</p>
+            <div class="actions reveal">
+              <a class="btn btn--red" href="#estatuto">Ver Estatuto</a>
+              <a class="btn btn--ghost" href="#redes">Fazer parte da NCR</a>
+            </div>
+          </div>
+
+ 
+                <div><b id="cdDias"></b><span></span></div>
+                <div><b id="cdHoras"></b><span></span></div>
+                <div><b id="cdMin"></b><span></span></div>
+                <div><b id="cdSeg"></b><span></span></div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Estatuto ============ -->
+    <section class="page" id="pg-estatuto" data-page="estatuto" hidden>
+      <header class="page-hero">
+        <div class="container">
+          <span class="page-hero__num" aria-hidden="true">01</span>
+          <span class="chip">Regras da equipe</span>
+          <h1>Estatuto</h1>
+          <p class="lead">Regras, deveres e direitos de quem faz parte da NCR Sports.</p>
+          <p class="note">Modelo de estatuto. Substitua os textos entre colchetes pelos do estatuto oficial da NCR Sports.</p>
+        </div>
+      </header>
+
+      <section class="section section--tight">
+        <div class="container statute">
+          <!-- ESTATUTO MODELO: troque os textos entre [colchetes] pelos do estatuto oficial.
+               Para criar outro capítulo, copie um bloco <article class="st-chapter"> inteiro.
+               Para criar outro artigo, copie um bloco <li class="st-art"> dentro do capítulo. -->
+
+          <div class="statute__meta reveal">
+            <span><b>Versão</b> [00]</span>
+            <span><b>Em vigor desde</b> [dd/mm/aaaa]</span>
+            <span><b>Aprovado por</b> [nome ou diretoria]</span>
+          </div>
+
+          <article class="st-chapter reveal">
+            <header class="st-chapter__head">
+              <span class="st-chapter__num" aria-hidden="true">I</span>
+              <h2>Disposições gerais</h2>
+            </header>
+            <ol class="st-arts">
+              <li class="st-art"><b>Art. 1º</b><p>[Texto do artigo: nome, natureza e objetivo da NCR Sports.]</p></li>
+              <li class="st-art"><b>Art. 2º</b><p>[Texto do artigo: modalidades em que a equipe compete.]</p></li>
+            </ol>
+          </article>
+
+          <article class="st-chapter reveal">
+            <header class="st-chapter__head">
+              <span class="st-chapter__num" aria-hidden="true">II</span>
+              <h2>Dos membros</h2>
+            </header>
+            <ol class="st-arts">
+              <li class="st-art"><b>Art. 3º</b><p>[Texto do artigo: quem pode integrar a equipe e como é feita a entrada.]</p></li>
+              <li class="st-art"><b>Art. 4º</b><p>[Texto do artigo: categorias de membros, como atletas, comissão e staff.]</p></li>
+            </ol>
+          </article>
+
+          <article class="st-chapter reveal">
+            <header class="st-chapter__head">
+              <span class="st-chapter__num" aria-hidden="true">III</span>
+              <h2>Dos deveres</h2>
+            </header>
+            <ol class="st-arts">
+              <li class="st-art"><b>Art. 5º</b><p>[Texto do artigo: deveres dos atletas, como presença em treinos e partidas.]</p></li>
+              <li class="st-art"><b>Art. 6º</b><p>[Texto do artigo: deveres da gestão e da liderança.]</p></li>
+            </ol>
+          </article>
+
+          <article class="st-chapter reveal">
+            <header class="st-chapter__head">
+              <span class="st-chapter__num" aria-hidden="true">IV</span>
+              <h2>Dos direitos</h2>
+            </header>
+            <ol class="st-arts">
+              <li class="st-art"><b>Art. 7º</b><p>[Texto do artigo: direitos dos atletas.]</p></li>
+              <li class="st-art"><b>Art. 8º</b><p>[Texto do artigo: direitos da comissão e do staff.]</p></li>
+            </ol>
+          </article>
+
+          <article class="st-chapter reveal">
+            <header class="st-chapter__head">
+              <span class="st-chapter__num" aria-hidden="true">V</span>
+              <h2>Da conduta e das punições</h2>
+            </header>
+            <ol class="st-arts">
+              <li class="st-art"><b>Art. 9º</b><p>[Texto do artigo: conduta esperada dentro e fora do jogo.]</p></li>
+              <li class="st-art"><b>Art. 10</b><p>[Texto do artigo: advertências, suspensões e desligamento.]</p></li>
+            </ol>
+          </article>
+
+          <article class="st-chapter reveal">
+            <header class="st-chapter__head">
+              <span class="st-chapter__num" aria-hidden="true">VI</span>
+              <h2>Disposições finais</h2>
+            </header>
+            <ol class="st-arts">
+              <li class="st-art"><b>Art. 11</b><p>[Texto do artigo: como o estatuto pode ser alterado.]</p></li>
+              <li class="st-art"><b>Art. 12</b><p>[Texto do artigo: casos omissos e entrada em vigor.]</p></li>
+            </ol>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============ HISTÓRIA ============ -->
+    <section class="page" id="pg-historia" data-page="historia" hidden>
+      <header class="page-hero">
+        <div class="container">
+          <span class="page-hero__num" aria-hidden="true">02</span>
+          <span class="chip">Nossa jornada</span>
+          <h1>História</h1>
+          <p class="lead">Uma equipe nasce de visão, treino e confiança. Conheça a jornada da NCR nos esports.</p>
+          <p class="note">Texto ilustrativo. Personalize com a história real da NCR Sports.</p>
+        </div>
+      </header>
+
+      <section class="section section--tight">
+        <div class="container story">
+          <aside class="story__aside" aria-label="Capítulos">
+            <div class="story__rail" aria-hidden="true"><i id="histProgress"></i></div>
+            <ol class="story__nav" id="histNav">
+              <li><button type="button" data-ch="0" class="is-active">Origem</button></li>
+              <li><button type="button" data-ch="1">Primeiros passos</button></li>
+              <li><button type="button" data-ch="2">Identidade</button></li>
+              <li><button type="button" data-ch="3">Hoje</button></li>
+            </ol>
+          </aside>
+
+          <div class="story__chapters" id="storyChapters">
+            <article class="chapter reveal">
+              <span class="chapter__num" aria-hidden="true">01</span>
+              <h2>Origem</h2>
+              <p>A NCR SPORTS nasceu da ideia de reunir amigos para partidas casuais.</p>
+              <p>Quando os demais integrantes pararam, o fundador decidiu seguir sozinho e transformar o projeto em um time focado no cenário competitivo.</p>
+            </article>
+            <article class="chapter reveal">
+              <span class="chapter__num" aria-hidden="true">02</span>
+              <h2>Primeiros passos</h2>
+              <p>​No início, o próprio fundador jogava as competições. No entanto, percebendo que precisava focar 100% na gestão para buscar jogadores mais capacitados, ele saiu da line-up.</p>
+              <p>Foi logo depois dessa transição que o projeto ganhou o reforço de um sublíder/sócio para somar forças na liderança.</p>
+            </article>
+            <article class="chapter reveal">
+              <span class="chapter__num" aria-hidden="true">03</span>
+              <h2>Identidade</h2>
+              <p>O nome NCR SPORTS surgiu sem imaginar o que se tornaria em breve. </p>
+              <p>Hoje, é muito mais do que um nome: representa a nossa história, tradição e o compromisso diário com a evolução e o profissionalismo.</p>
+            </article>
+            <article class="chapter reveal">
+              <span class="chapter__num" aria-hidden="true">04</span>
+              <h2>Hoje</h2>
+              <p>Com o pé no chão, a NCR SPORTS busca seu espaço diariamente, trabalhando para evoluir suas equipes e construir uma trajetória sólida no cenário de Free Fire e, em breve, no e-sports em geral.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section values">
+        <div class="container">
+          <div class="head reveal">
+            <span class="chip">O que nos move</span>
+            <h2>Nossos valores</h2>
+            <p class="muted">Toque ou passe o mouse sobre um valor para ver o que ele significa.</p>
+          </div>
+          <div class="grid grid--3">
+            <button class="flip reveal" type="button" aria-pressed="false">
+              <span class="flip__inner">
+                <span class="flip__face flip__front"><b>01</b><strong>Disciplina</strong></span>
+                <span class="flip__face flip__back"><strong>Disciplina</strong><em>Treinar a mira, revisar erros e manter a rotina. Compromisso e respeito fortalecem o squad.</em></span>
+              </span>
+            </button>
+            <button class="flip reveal" type="button" aria-pressed="false">
+              <span class="flip__inner">
+                <span class="flip__face flip__front"><b>02</b><strong>Estratégia</strong></span>
+                <span class="flip__face flip__back"><strong>Estratégia</strong><em>Analisar o mapa, antecipar rotações e decidir juntos. No competitivo, estratégia também garante vantagem.</em></span>
+              </span>
+            </button>
+            <button class="flip reveal" type="button" aria-pressed="false">
+              <span class="flip__inner">
+                <span class="flip__face flip__front"><b>03</b><strong>Paixão</strong></span>
+                <span class="flip__face flip__back"><strong>Paixão</strong><em>Competir com intensidade, apoiar o squad e representar a NCR com orgulho em qualquer resultado.</em></span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============ VESTIÁRIO ============ -->
+    <section class="page" id="pg-vestiario" data-page="vestiario" hidden>
+      <header class="page-hero">
+        <div class="container">
+          <span class="page-hero__num" aria-hidden="true">03</span>
+          <h1>Vestiário</h1>
+          <p class="lead">Confira o nosso vestiário e conheça os uniformes oficiais do NCR Sports.</p>
+        </div>
+      </header>
+      <section class="section section--tight">
+        <div class="container">
+          <div class="head reveal">
+            <span class="chip">Uniforme oficial</span>
+            <h2>Camisa</h2>
+          </div>
+          <div class="grid grid--3">
+            <button class="card shirt-card reveal" id="shirtOpen" type="button" data-tilt aria-haspopup="dialog">
+              <span class="shirt-card__img"><img id="shirtThumb" alt=""></span>
+              <span class="card__label">Temporada 2026</span>
+              <span class="card__big">Camisa oficial</span>
+              <span class="muted">Veja a camisa de todos os ângulos.</span>
+              <span class="card__link">Ver camisa</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============ NOSSAS REDES ============ -->
+    <section class="page" id="pg-redes" data-page="redes" hidden>
+      <header class="page-hero">
+        <div class="container">
+          <span class="page-hero__num" aria-hidden="true">04</span>
+          <span class="chip">Conecte-se</span>
+          <h1>Nossas Redes</h1>
+          <p class="lead">Acompanhe a NCR Sports, fique por dentro das competições e fale com a equipe.</p>
+        </div>
+      </header>
+
+      <section class="section section--tight">
+        <div class="container">
+          <div class="social-grid">
+            <a class="social-card reveal" href="https://instagram.com/ncrsports.gg" target="_blank" rel="noopener noreferrer" aria-label="Visitar o Instagram da NCR Sports">
+              <span class="social-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="3" width="18" height="18" rx="5"/>
+                  <circle cx="12" cy="12" r="4"/>
+                  <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="social-info">
+                <strong>Instagram</strong>
+                <small>@ncrsports.gg</small>
+              </span>
+              <span class="social-arrow" aria-hidden="true">↗</span>
+            </a>
+
+            <a class="social-card reveal" href="mailto:ncrsportsbr@gmail.com" aria-label="Enviar e-mail para a NCR Sports">
+              <span class="social-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="5" width="18" height="14" rx="2"/>
+                  <path d="m4 7 8 6 8-6"/>
+                </svg>
+              </span>
+              <span class="social-info">
+                <strong>E-mail</strong>
+                <small>ncrsportsbr@gmail.com</small>
+              </span>
+              <span class="social-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+ <!-- ============ RODAPÉ ============ -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a class="brand" href="#home" aria-label="NCR Sports, ir para a Home">
+          <img class="brand__logo" src="NCR-SPORTS.png" alt="NCR Sports">
+        </a>
+        <p class="muted footer__about">A luta nos define, a glória nos pertence.</p>
+      </div>
+      <nav aria-label="Rodapé">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#estatuto">Estatuto</a></li>
+          <li><a href="#historia">História</a></li>
+          <li><a href="#vestiario">Vestiário</a></li>
+          <li><a href="#redes">Nossas Redes</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer__bar">
+      <span>© <span id="ano">2026</span> NCR Sports. Todos os direitos reservados.</span>
+    </div>
+  </footer>
+
+  <!-- ============ FICHA DO ATLETA ============ -->
+  <dialog class="dlg" id="playerDialog" aria-labelledby="dlgName">
+    <div class="dlg__box">
+      <button class="dlg__close" id="dlgClose" type="button" aria-label="Fechar ficha">×</button>
+      <span class="dlg__num" id="dlgNum" aria-hidden="true">00</span>
+      <p class="card__label" id="dlgPos">Função no squad</p>
+      <h2 id="dlgName">Nome</h2>
+      <p class="dlg__since">Na NCR desde <b id="dlgSince">2023</b></p>
+      <p class="muted" id="dlgBio"></p>
+      <div class="dlg__nav">
+        <button class="btn btn--sm btn--ghost" id="dlgPrev" type="button">← Anterior</button>
+        <button class="btn btn--sm btn--ghost" id="dlgNext" type="button">Próximo →</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ============ CAMISA OFICIAL ============ -->
+  <dialog class="dlg dlg--lg" id="shirtDialog" aria-labelledby="shirtTitle">
+    <div class="dlg__box">
+      <button class="dlg__close" id="shirtClose" type="button" aria-label="Fechar camisa">×</button>
+      <p class="card__label" id="shirtCaption" aria-live="polite"></p>
+      <h2 id="shirtTitle">Camisa oficial</h2>
+      <div class="shirt__stage">
+        <button class="shirt__arrow shirt__arrow--prev" id="shirtPrev" type="button" aria-label="Ângulo anterior">←</button>
+        <div class="shirt__view">
+          <img id="shirtImg" alt="">
+          <p class="shirt__missing" id="shirtMissing" hidden></p>
+        </div>
+        <button class="shirt__arrow shirt__arrow--next" id="shirtNext" type="button" aria-label="Próximo ângulo">→</button>
+      </div>
+      <div class="chips chips--sm" id="shirtChips" role="group" aria-label="Escolher ângulo"></div>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+  <!-- Camisa: ajuste aqui a pasta e a extensão das imagens -->
+  <script>
+  (() => {
+    const ARQUIVOS = [
+      { src: "camisas/camisa_normal.png", nome: "Normal" },
+      { src: "camisas/camisa_lado1.png", nome: "Lado 1" },
+      { src: "camisas/camisa_lado2.png", nome: "Lado 2" }
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    const dlg = $("shirtDialog"), openBtn = $("shirtOpen"), thumb = $("shirtThumb");
+    const img = $("shirtImg"), miss = $("shirtMissing"), caption = $("shirtCaption"), chipsBox = $("shirtChips");
+    if (!dlg || !openBtn) return;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let atual = 0;
+
+    thumb.src = ARQUIVOS[0].src;
+    thumb.addEventListener("error", () => { thumb.hidden = true; });
+
+    ARQUIVOS.forEach((a, k) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "chip-btn"; b.textContent = a.nome;
+      b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", () => mostrar(k));
+      chipsBox.appendChild(b);
+    });
+
+    // dir: 1 = próximo (desliza para a esquerda), -1 = anterior, 0 = sem animação, undefined = pelo botão de ângulo
+    let troca = 0, entrada = 0;
+    const DESLOCA = 60;
+
+    img.addEventListener("load", () => {
+      miss.hidden = true; img.hidden = false;
+      if (entrada && !reduce) {
+        img.getAnimations().forEach((x) => x.cancel());
+        img.animate(
+          [{ opacity: 0, transform: `translateX(${entrada * DESLOCA}px)` }, { opacity: 1, transform: "translateX(0)" }],
+          { duration: 320, easing: "cubic-bezier(.2, .8, .2, 1)" }
+        );
+      }
+      entrada = 0;
+    });
+    img.addEventListener("error", () => {
+      entrada = 0; img.hidden = true;
+      miss.textContent = "Imagem não encontrada: " + ARQUIVOS[atual].src;
+      miss.hidden = false;
+    });
+
+    function mostrar(n, dir) {
+      const anterior = atual;
+      atual = (n + ARQUIVOS.length) % ARQUIVOS.length;
+      if (dir === undefined) dir = atual >= anterior ? 1 : -1;
+      const a = ARQUIVOS[atual];
+      caption.textContent = (atual + 1) + " / " + ARQUIVOS.length + " · " + a.nome;
+      Array.from(chipsBox.children).forEach((c, k) => {
+        c.classList.toggle("is-active", k === atual);
+        c.setAttribute("aria-pressed", String(k === atual));
+      });
+
+      const meu = ++troca;
+      img.getAnimations().forEach((x) => x.cancel());
+      const trocar = () => {
+        if (meu !== troca) return;
+        entrada = dir;
+        img.alt = "Camisa oficial da NCR Sports, ângulo " + a.nome.toLowerCase();
+        img.src = a.src;
+      };
+      if (reduce || dir === 0 || img.hidden || !img.getAttribute("src")) { trocar(); return; }
+      img.animate(
+        [{ opacity: 1, transform: "translateX(0)" }, { opacity: 0, transform: `translateX(${-dir * DESLOCA}px)` }],
+        { duration: 180, easing: "ease-in", fill: "forwards" }
+      ).finished.then(trocar).catch(() => {});
+    }
+
+    openBtn.addEventListener("click", () => {
+      ARQUIVOS.forEach((a) => { new Image().src = a.src; });
+      mostrar(0, 0);
+      if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+    });
+    $("shirtPrev").addEventListener("click", () => mostrar(atual - 1, -1));
+    $("shirtNext").addEventListener("click", () => mostrar(atual + 1, 1));
+    $("shirtClose").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") mostrar(atual - 1, -1);
+      else if (e.key === "ArrowRight") mostrar(atual + 1, 1);
+    });
+  })();
+  </script>
+</body>
+</html>
