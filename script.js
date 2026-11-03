@@ -43,28 +43,11 @@
     }
   };
 
-  const BIO = {
-    "IGL / Capitão": "Texto de exemplo. Conte aqui a trajetória, a função e o momento deste IGL no squad.",
-    "Fragger": "Texto de exemplo. Conte aqui a trajetória, a função e o momento deste fragger no squad.",
-    "Suporte": "Texto de exemplo. Conte aqui a trajetória, a função e o momento deste suporte no squad.",
-    "Rusher": "Texto de exemplo. Conte aqui a trajetória, a função e o momento deste rusher no squad.",
-    "Comissão": "Texto de exemplo. Conte aqui a trajetória e o papel da comissão técnica na NCR."
-  };
-
-  const PLAYERS = [
-    [1, "NCR IGL", "IGL / Capitão", 2023], [12, "NCR Player 12", "IGL / Capitão", 2025],
-    [2, "NCR Fragger 02", "Fragger", 2023], [3, "NCR Fragger 03", "Fragger", 2024], [4, "NCR Fragger 04", "Fragger", 2023], [6, "NCR Fragger 06", "Fragger", 2025],
-    [5, "NCR Suporte 05", "Suporte", 2024], [8, "NCR Suporte 08", "Suporte", 2023], [10, "NCR Suporte 10", "Suporte", 2023], [15, "NCR Suporte 15", "Suporte", 2026],
-    [7, "NCR Rusher 07", "Rusher", 2023], [9, "NCR Rusher 09", "Rusher", 2024], [11, "NCR Rusher 11", "Rusher", 2025],
-    [0, "Comissão Técnica", "Comissão", 2023]
-  ].map(([num, nome, pos, desde]) => ({ num, nome, pos, desde, bio: BIO[pos] }));
-
   /* ===================================================== */
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const pad = (n) => String(n).padStart(2, "0");
 
   /* ---------- Roteador por abas (#home, #estatuto...) ---------- */
   const TITLES = { home: "Home", estatuto: "Estatuto", historia: "História", vestiario: "Vestiário", redes: "Visite nossas redes" };
@@ -197,32 +180,6 @@
     });
   }
 
-  /* ---------- Contagem regressiva do próximo jogo (todo sábado, 20h) ---------- */
-  function nextMatchDate() {
-    const now = new Date();
-    const d = new Date(now);
-    d.setHours(20, 0, 0, 0);
-    d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7));
-    if (d <= now) d.setDate(d.getDate() + 7);
-    return d;
-  }
-  let target = nextMatchDate();
-  const when = target.toLocaleDateString("pt-BR", { weekday: "long", day: "2-digit", month: "long" });
-  const nextWhenEl = $("#nextWhen");
-  if (nextWhenEl) nextWhenEl.textContent = when.charAt(0).toUpperCase() + when.slice(1) + " • 20h";
-  function setText(id, v) { const el = $(id); if (el) el.textContent = v; }
-  function tick() {
-    let diff = target - new Date();
-    if (diff <= 0) { target = nextMatchDate(); diff = target - new Date(); }
-    const s = Math.floor(diff / 1000);
-    setText("#cdDias", pad(Math.floor(s / 86400)));
-    setText("#cdHoras", pad(Math.floor((s % 86400) / 3600)));
-    setText("#cdMin", pad(Math.floor((s % 3600) / 60)));
-    setText("#cdSeg", pad(s % 60));
-  }
-  tick();
-  setInterval(tick, 1000);
-
   /* ---------- Trajetória ---------- */
   const seasonChips = $("#seasonChips");
   if (seasonChips) {
@@ -338,75 +295,6 @@
   $$(".flip").forEach((f) => f.addEventListener("click", () => {
     f.setAttribute("aria-pressed", String(f.getAttribute("aria-pressed") !== "true"));
   }));
-
-  /* ---------- Vestiário ---------- */
-  const rosterEl = $("#roster");
-  if (rosterEl) {
-  const searchEl = $("#rosterSearch");
-  const dlg = $("#playerDialog");
-  let posFilter = "Todos";
-  let visible = [];
-  let openIndex = -1;
-
-  function filterPlayers() {
-    const q = searchEl.value.trim().toLowerCase();
-    return PLAYERS.filter((p) => (posFilter === "Todos" || p.pos === posFilter) &&
-      (!q || p.nome.toLowerCase().includes(q) || pad(p.num) === q || String(p.num) === q));
-  }
-
-  function renderRoster() {
-    visible = filterPlayers();
-    rosterEl.textContent = "";
-    visible.forEach((p, i) => {
-      const b = document.createElement("button");
-      b.type = "button"; b.className = "player"; b.style.animationDelay = i * 40 + "ms";
-      b.setAttribute("aria-label", `${p.nome}, ${p.pos}. Abrir ficha`);
-      const num = document.createElement("span"); num.className = "player__num"; num.setAttribute("aria-hidden", "true"); num.textContent = p.pos === "Comissão" ? "CT" : pad(p.num);
-      const pos = document.createElement("span"); pos.className = "player__pos"; pos.textContent = p.pos;
-      const name = document.createElement("span"); name.className = "player__name"; name.textContent = p.nome;
-      const more = document.createElement("span"); more.className = "player__more"; more.textContent = "Ver ficha →";
-      b.append(num, pos, name, more);
-      b.addEventListener("click", () => openPlayer(i));
-      rosterEl.appendChild(b);
-    });
-    $("#rosterEmpty").hidden = visible.length > 0;
-    $("#rosterCount").textContent = `Mostrando ${visible.length} de ${PLAYERS.length}`;
-  }
-
-  function fillDialog(i) {
-    const p = visible[i];
-    openIndex = i;
-    $("#dlgNum").textContent = p.pos === "Comissão" ? "CT" : pad(p.num);
-    $("#dlgPos").textContent = p.pos;
-    $("#dlgName").textContent = p.nome;
-    $("#dlgSince").textContent = p.desde;
-    $("#dlgBio").textContent = p.bio;
-    $("#dlgPrev").disabled = visible.length < 2;
-    $("#dlgNext").disabled = visible.length < 2;
-  }
-  function openPlayer(i) {
-    fillDialog(i);
-    if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
-  }
-  $("#dlgPrev").addEventListener("click", () => fillDialog((openIndex - 1 + visible.length) % visible.length));
-  $("#dlgNext").addEventListener("click", () => fillDialog((openIndex + 1) % visible.length));
-  $("#dlgClose").addEventListener("click", () => dlg.close());
-  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
-
-  $("#rosterChips").addEventListener("click", (ev) => {
-    const b = ev.target.closest("[data-pos]");
-    if (!b) return;
-    posFilter = b.dataset.pos;
-    $$("#rosterChips .chip-btn").forEach((x) => {
-      const on = x === b;
-      x.classList.toggle("is-active", on);
-      x.setAttribute("aria-pressed", String(on));
-    });
-    renderRoster();
-  });
-  searchEl.addEventListener("input", renderRoster);
-  renderRoster();
-  }
 
   /* ---------- Formulário: Fazer Parte da NCR ---------- */
   const form = $("#joinForm");
