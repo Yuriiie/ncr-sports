@@ -43,6 +43,16 @@
     }
   };
 
+  /* =====================================================
+     TÍTULOS DO FREE FIRE: troque pelos títulos reais.
+     Cada item: campeonato, ano, colocacao, detalhe (opcional).
+     Os itens abaixo são só para mostrar o layout.
+     ===================================================== */
+  const TITULOS_FF = [
+    { campeonato: "Nome do campeonato", ano: "2026", colocacao: "Campeã", detalhe: "Substitua por um título real da NCR." },
+    { campeonato: "Nome do campeonato", ano: "2025", colocacao: "Campeã", detalhe: "Substitua por um título real da NCR." }
+  ];
+
   /* ===================================================== */
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -50,7 +60,7 @@
   const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   /* ---------- Roteador por abas (#home, #estatuto...) ---------- */
-  const TITLES = { home: "Home", estatuto: "Estatuto", historia: "História", vestiario: "Vestiário", redes: "Visite nossas redes" };
+  const TITLES = { home: "Home", estatuto: "Estatuto", historia: "História", vestiario: "Vestiário", titulos: "Títulos", redes: "Visite nossas redes" };
   const main = $("#conteudo");
   const curtain = $("#curtain");
   const header = $("#header");
@@ -358,6 +368,46 @@
     resultBox.hidden = false;
     resultBox.focus();
   });
+  }
+
+  /* ---------- Títulos: Free Fire ---------- */
+  const titlesDlg = $("#titlesDialog");
+  if (titlesDlg && $("#titlesOpen")) {
+    const list = $("#titlesList");
+    const count = $("#titlesCount");
+    count.textContent = TITULOS_FF.length === 1 ? "1 título" : TITULOS_FF.length + " títulos";
+
+    if (!TITULOS_FF.length) {
+      const li = document.createElement("li");
+      li.className = "empty";
+      li.textContent = "Os títulos da NCR no Free Fire aparecem aqui.";
+      list.appendChild(li);
+    }
+    TITULOS_FF.forEach((t, i) => {
+      const li = document.createElement("li");
+      li.className = "trophy";
+      const num = document.createElement("span");
+      num.className = "trophy__num"; num.setAttribute("aria-hidden", "true");
+      num.textContent = String(i + 1).padStart(2, "0");
+      const body = document.createElement("div");
+      body.className = "trophy__body";
+      const h = document.createElement("h3"); h.textContent = t.campeonato;
+      body.appendChild(h);
+      if (t.detalhe) { const p = document.createElement("p"); p.className = "muted"; p.textContent = t.detalhe; body.appendChild(p); }
+      const meta = document.createElement("div");
+      meta.className = "trophy__meta";
+      const pos = document.createElement("span"); pos.className = "badge"; pos.textContent = t.colocacao;
+      const yr = document.createElement("time"); yr.textContent = t.ano;
+      meta.append(pos, yr);
+      li.append(num, body, meta);
+      list.appendChild(li);
+    });
+
+    $("#titlesOpen").addEventListener("click", () => {
+      if (typeof titlesDlg.showModal === "function") titlesDlg.showModal(); else titlesDlg.setAttribute("open", "");
+    });
+    $("#titlesClose").addEventListener("click", () => titlesDlg.close());
+    titlesDlg.addEventListener("click", (e) => { if (e.target === titlesDlg) titlesDlg.close(); });
   }
 
   /* ---------- Rodapé e início ---------- */

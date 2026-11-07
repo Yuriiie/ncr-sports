@@ -627,4 +627,29 @@ body[data-page="home"] .footer { display: none; }
   .st-art { grid-template-columns: 1fr; gap: 4px; }
 }
 
-/* TESTES */
+/* ============ TÍTULOS ============ */
+.game-card { width: 100%; border: 0; text-align: left; min-height: 280px; }
+.game-card .card__big { font-family: var(--head); font-weight: 800; text-transform: uppercase; line-height: .95; }
+button.game-card { cursor: pointer; }
+.game-card:focus-visible { outline-offset: -6px; }
+.game-card__count { font-family: var(--head); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--vermelho); }
+.game-card--soon { background: var(--carvao); border: 1px dashed var(--line); cursor: default; }
+.game-card--soon::after { display: none; }
+.game-card--soon .card__big { color: transparent; -webkit-text-stroke: 2px rgba(242, 242, 242, .35); }
+
+.trophies { display: grid; gap: 10px; }
+.trophy { display: grid; grid-template-columns: 72px 1fr auto; align-items: center; gap: 18px; background: var(--carvao); padding: 16px 20px; border-left: 5px solid var(--vermelho); animation: pop .4s ease both; }
+.trophy__num { font-family: var(--head); font-weight: 800; font-size: 3rem; line-height: .9; color: transparent; -webkit-text-stroke: 2px var(--vermelho); }
+.trophy__body { display: grid; gap: 4px; min-width: 0; }
+.trophy__body h3 { font-size: 1.7rem; overflow-wrap: anywhere; }
+.trophy__meta { display: grid; gap: 6px; justify-items: end; }
+.trophy__meta .badge { background: var(--vermelho); }
+.trophy__meta time { font-family: var(--head); font-weight: 700; font-size: 1.3rem; color: var(--muted); }
+
+@media (max-width: 560px) {
+  .trophy { grid-template-columns: 52px 1fr; padding: 14px; }
+  .trophy__num { font-size: 2.4rem; }
+  .trophy__meta { grid-column: 2; grid-auto-flow: column; justify-content: start; justify-items: start; align-items: center; gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .trophy { animation: none; } }
+@media (hover: none) { .game-card--soon:hover::after { transform: none; } }
