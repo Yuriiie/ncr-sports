@@ -32,6 +32,7 @@
         <a href="#estatuto" data-nav="estatuto">Estatuto</a>
         <a href="#historia" data-nav="historia">História</a>
         <a href="#vestiario" data-nav="vestiario">Vestiário</a>
+        <a href="#titulos" data-nav="titulos">Títulos</a>
         <a class="nav__join" href="#redes" data-nav="redes">Nossas Redes</a>
       </nav>
     </div>
@@ -286,11 +287,47 @@
       </section>
     </section>
 
+    <!-- ============ TÍTULOS ============ -->
+    <section class="page" id="pg-titulos" data-page="titulos" hidden>
+      <header class="page-hero">
+        <div class="container">
+          <span class="page-hero__num" aria-hidden="true">04</span>
+          <span class="chip">Sala de troféus</span>
+          <h1>Títulos</h1>
+          <p class="lead">Escolha um jogo para ver as conquistas da NCR Sports em cada cenário competitivo.</p>
+        </div>
+      </header>
+
+      <section class="section section--tight">
+        <div class="container">
+          <div class="grid grid--3">
+            <button class="card game-card reveal" id="titlesOpen" type="button" data-tilt aria-haspopup="dialog">
+              <span class="card__label">Battle royale</span>
+              <span class="card__big">Free Fire</span>
+              <span class="muted">Veja todos os títulos que a NCR já conquistou no Free Fire.</span>
+              <span class="game-card__count" id="titlesCount"></span>
+              <span class="card__link">Ver títulos</span>
+            </button>
+            <div class="card game-card game-card--soon reveal" aria-disabled="true">
+              <span class="card__label">Novo jogo</span>
+              <span class="card__big">Em breve...</span>
+              <span class="muted">Mais cenários competitivos chegando.</span>
+            </div>
+            <div class="card game-card game-card--soon reveal" aria-disabled="true">
+              <span class="card__label">Novo jogo</span>
+              <span class="card__big">Em breve...</span>
+              <span class="muted">Mais cenários competitivos chegando.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
     <!-- ============ NOSSAS REDES ============ -->
     <section class="page" id="pg-redes" data-page="redes" hidden>
       <header class="page-hero">
         <div class="container">
-          <span class="page-hero__num" aria-hidden="true">04</span>
+          <span class="page-hero__num" aria-hidden="true">05</span>
           <span class="chip">Conecte-se</span>
           <h1>Nossas Redes</h1>
           <p class="lead">Acompanhe a NCR Sports, fique por dentro das competições e fale com a equipe.</p>
@@ -350,6 +387,7 @@
           <li><a href="#estatuto">Estatuto</a></li>
           <li><a href="#historia">História</a></li>
           <li><a href="#vestiario">Vestiário</a></li>
+          <li><a href="#titulos">Títulos</a></li>
           <li><a href="#redes">Nossas Redes</a></li>
         </ul>
       </nav>
@@ -375,6 +413,16 @@
         <button class="shirt__arrow shirt__arrow--next" id="shirtNext" type="button" aria-label="Próximo ângulo">→</button>
       </div>
       <div class="chips chips--sm" id="shirtChips" role="group" aria-label="Escolher ângulo"></div>
+    </div>
+  </dialog>
+
+  <!-- ============ TÍTULOS DO FREE FIRE ============ -->
+  <dialog class="dlg dlg--lg" id="titlesDialog" aria-labelledby="titlesTitle">
+    <div class="dlg__box">
+      <button class="dlg__close" id="titlesClose" type="button" aria-label="Fechar títulos">×</button>
+      <p class="card__label">Free Fire</p>
+      <h2 id="titlesTitle">Nossos títulos</h2>
+      <ol class="trophies" id="titlesList"></ol>
     </div>
   </dialog>
 
@@ -470,3 +518,5 @@
   </script>
 </body>
 </html>
+
+<!-- Atualizado 09-11-26 -->
