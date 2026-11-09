@@ -49,8 +49,8 @@
      Os itens abaixo são só para mostrar o layout.
      ===================================================== */
   const TITULOS_FF = [
-    { campeonato: "Nome do campeonato", ano: "2026", colocacao: "Campeã", detalhe: "Substitua por um título real da NCR." },
-    { campeonato: "Nome do campeonato", ano: "2025", colocacao: "Campeã", detalhe: "Substitua por um título real da NCR." }
+    { campeonato: "Loading...", ano: "", colocacao: "...", detalhe: "Uma conquista está a caminho!" },
+    // { campeonato: "Nome do campeonato", ano: "2025", colocacao: "Campeã", detalhe: "Substitua por um título real da NCR." }
   ];
 
   /* ===================================================== */
